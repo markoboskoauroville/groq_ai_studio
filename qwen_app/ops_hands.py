@@ -210,60 +210,36 @@ def _tm_running():
 
 def _tm_summary():
     s = _tm()
-    if s.get("plain"):      # v12: Talk Mode's own plain sentence from Marko's side
-        return (f"{s['plain']} (Talk Mode {'on' if s.get('on') else 'off'}, sends {s.get('mode', '?')}, talking to {s.get('target', '?')}"
-                f" on {s.get('target_device', '?')}; Space Mode {'ON' if s.get('space_mode') else 'off'}.)")
-    return (f"Talk Mode is {'ON' if s.get('on') else 'OFF (typing mode)'}, sends {s.get('mode', '?')}, "
-            f"state {s.get('state', '?')}, talking to {s.get('target', '?')} ({s.get('target_device', '?')}); "
-            f"Space Mode {'ON' if s.get('space_mode') else 'off'}.")
-
-
-def _tm_press(label):
-    out, rc = _sh(["macro", "ax-press", "Talk Mode (Mantra)", label], 40)
-    time.sleep(1.5)
-    return out
+    return (f"{s.get('plain', 'State ' + str(s.get('state', '?')))} (AUTO SEND {'on' if s.get('auto_send', True) else 'off'}, "
+            f"talking to {s.get('target', '?')} on {s.get('target_device', '?')}.)")
 
 
 def chat_talkmode(low):
-    if not re.search(r"talk mode|space mode|auto mode|manual mode|^(auto|manual)$", low):
+    # Talk Mode v22 (29.11.2026): push to talk and ONE switch, AUTO SEND; TALK MODE, AUTO/MANUAL and Space Mode are gone
+    if not re.search(r"talk mode|auto ?send", low):
         return None
     if not _tm_running():
         return "Talk Mode (Mantra) is not running. Say 'open Talk Mode' first; I do not start it by myself."
     if re.match(r"^(talk mode( status)?|talk mode state)$", low):
         return _tm_summary()
-    if re.match(r"^(talk mode on|turn (on )?talk mode( on)?|talk mode start)$", low):
-        _sh(["open", "-g", "talkmode://on"]); time.sleep(1.5)
-        return "Asked Talk Mode to listen. " + _tm_summary()
-    if re.match(r"^(talk mode off|turn talk mode off|typing mode)$", low):
-        _sh(["open", "-g", "talkmode://off"]); time.sleep(1.5)
-        return "Asked Talk Mode to stop listening (typing mode). " + _tm_summary()
-    m = re.match(r"^(talk mode )?(auto|manual)( mode)?( on)?$|^(set |switch to )talk mode (auto|manual)$", low)
+    if re.match(r"^(talk mode )?cancel$|^cancel talk mode( recording)?$", low):
+        _sh(["open", "-g", "talkmode://cancel"]); time.sleep(1)
+        return "Asked Talk Mode to cancel. " + _tm_summary()
+    m = re.match(r"^(?:talk mode )?auto ?send (on|off)$|^turn (on|off) (?:talk mode )?auto ?send$", low)
     if m:
-        want = (m.group(2) or m.group(6)).upper()
-        cur = _tm().get("mode")
-        if cur == want:
-            return f"Talk Mode already sends {want}. " + _tm_summary()
-        out = _tm_press(cur or ("AUTO" if want == "MANUAL" else "MANUAL"))   # the checkbox's label is its CURRENT state
+        want = (m.group(1) or m.group(2)) == "on"
+        if _tm().get("auto_send") is want:
+            return "AUTO SEND is already that way. " + _tm_summary()
+        out, rc = _sh(["macro", "ax-press", "Talk Mode (Mantra)", "AUTO SEND"], 40)
         for _ in range(8):
-            if _tm().get("mode") == want:
+            if _tm().get("auto_send") is want:
                 break
             time.sleep(0.7)
-        if _tm().get("mode") != want:
-            return f"I pressed the switch but Talk Mode still sends {_tm().get('mode')} ({out[:120]}). Not done."
-        return f"Switched, read back: " + _tm_summary()
-    if re.match(r"^(space mode test|test space mode)$", low):
-        if not _tm().get("space_mode") is False:
-            return "Space Mode is already on; say 'space mode off'."
-        _sh(["open", "-g", "talkmode://space-test"]); time.sleep(2)
-        on = _tm().get("space_mode")
-        return ("Space Mode test started: keyboard and mouse are off for 10 seconds, then it ends by itself. "
-                if on else "The test did not start (Space Mode needs Accessibility for Talk Mode; check PERMISSIONS in its window). ") + _tm_summary()
-    if re.match(r"^(space mode off|exit space mode|stop space mode)$", low):
-        _sh(["open", "-g", "talkmode://space-off"]); time.sleep(1.5)
-        return "Asked Space Mode to end. " + _tm_summary()
-    if re.match(r"^space mode on$", low):
-        return ("I do not turn Space Mode on: it switches off your keyboard and mouse. Say 'space mode test' for the "
-                "10 second test, or tell me plainly 'yes, space mode on, I know' ... then use the Talk Mode switch.")
+        if _tm().get("auto_send") is not want:
+            return f"I pressed AUTO SEND but it did not change ({out[:120]}). Not done."
+        return "Switched, read back: " + _tm_summary()
+    if re.match(r"^talk mode (on|off|auto|manual)$", low):
+        return "Talk Mode has no such mode any more: you press Space in its window; the one switch is AUTO SEND. " + _tm_summary()
     return None
 
 
