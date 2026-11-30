@@ -41,6 +41,10 @@ state in `~/.queen`). There is NO Groq chat, key pool, Groq spend ledger, Code B
 
 Read `TAKEOVER.md` in the repo first: it holds everything known (files, commands, HTTP API, dangers, what is untested).
 
+## Save and Open dialogs (30.11.2026)
+`queen "click save on the Chrome save dialog to DIR as NAME"`, `queen "choose \"/path\" in the open dialog"` (skill
+mac-dialogs, `/api/dialog/*`, tool MACRO_SKILLS macdialog).
+
 ## Space
 - Source: ~/Developer/groq_ai_studio (public, no README by rule). Running copy: ~/.groq (`./install.sh` copies source there).
 - Auto-update repo: `markoboskoauroville/groq-auto-update` (public). CI-validated updates are pushed here automatically.

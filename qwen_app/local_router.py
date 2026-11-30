@@ -35,6 +35,7 @@ HANDS = (
     ("ops_hands", "chat_ops_command", False),
     ("router_mode", "chat_router_command", False),
     ("ndi_monitor", "chat_ndi_command", True),
+    ("mac_dialogs", "chat_dialog_command", True),
     ("second_take", "chat_second_take_command", True),
     ("sony_camera", "chat_sony_command", True),
     ("phone_say", "chat_phone_say_command", True),

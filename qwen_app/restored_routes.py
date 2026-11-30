@@ -17,7 +17,7 @@ from flask import Response, jsonify, request
 MODULES = (
     "claude_link", "supervisor", "repo_reader", "ax_read", "whatsapp_ax", "whatsapp_desktop", "whatsapp_remote",
     "whatsapp_supervised", "system_volume", "system_settings", "system_files", "gphotos_album", "ndi_monitor",
-    "affinity_bridge", "speak", "training_log", "image_collect_skill", "vm_gemini_skill",
+    "affinity_bridge", "speak", "training_log", "image_collect_skill", "vm_gemini_skill", "mac_dialogs",
     "github_reader", "elevate_hub",      # round 2 (22.11.2026): ported out of the retired legacy_groq_app.py
 )
 RUNTIME_ONLY = ("data_sync",)

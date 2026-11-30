@@ -1,3 +1,8 @@
+## 30.11.2026: a local chat command that acts on the screen
+
+- Match only an order (first word is the verb) that names the dialog; "open Affinity" and questions must fall through.
+- Her venv has no pyobjc: run the MACRO_SKILLS tool with a python3 that imports ApplicationServices.
+
 ## 22.11.2026: the audit after v31 (bugs by cause, so the next AI does not repeat them)
 
 - **A rewrite that drops routes breaks every caller silently.** v31 kept 5 of the old server's route groups; 64 of the

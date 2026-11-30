@@ -1,3 +1,9 @@
+## 30.11.2026: Save and Open dialogs (mac_dialogs)
+
+`qwen_app/mac_dialogs.py` (`/api/dialog/save|open|state`, local chat command, skill `queen_skills/mac-dialogs.md`) calls
+MACRO_SKILLS `tools/macdialog.py`. Tested through her own chat in TextEdit (save, open, no-dialog answer), $0. Her chat
+default app is Google Chrome; Chrome was proven with the tool, not through her chat.
+
 ## Her shape after the audit of 22.11.2026 (v32-v34): READ THIS FIRST
 
 Marko (22.11.2026): "Queen has changed a lot since last year work on it. I was working with other AIs on it. Please
