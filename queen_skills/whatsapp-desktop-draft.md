@@ -1,12 +1,5 @@
-When: Marko says "draft in WhatsApp to <chat>: <text>" (also write/type/put ... in/into WhatsApp [Desktop] to <chat>: <text>), or asks for any message to a person to be written in WhatsApp. Always the real WhatsApp Desktop app, never Firefox or Web.
-Rule (Marko, 16.11.2026): a message is TYPED into the chat's box and left unsent; he presses Send himself. Never Enter on a finished message.
-Steps (the hand is Macro Recorder, qwen_app/whatsapp_draft.py runs ~/Developer/MACRO_SKILLS/tools/whatsapp_draft.py, $0, no model):
-1. The macro fronts WhatsApp Desktop by a real click on a blank sidebar spot (the first click on an inactive app only activates it).
-2. Cmd+F, Cmd+A, type the chat name; OCR the first result under "Chats"; click it; check by OCR that the header shows the name.
-3. Click the message box, Cmd+A + Backspace (clears an old draft), paste the text from the clipboard (ž š ć arrive exactly, new lines do not send), restore his clipboard.
-4. OCR the box and compare words (accents stripped, OCR drops them): answer carries "MATCH" or "MISMATCH" and a capture path in /tmp/wa_draft_<chat>.png.
-Check before saying done: "READBACK ... MATCH" and "NOT SENT". Read the capture if MISMATCH. If the header is not found it aborts: say which chat was not found; with two chats of the same name (Rajko) list them and ask.
-Traps: each `macro do` hands the front app back at its end, so one script per phase starts with the blank-sidebar click; Talk Mode Space Bar Mode holds the input lock: wait, never override; WhatsApp ignores JavaScript, only Macro Recorder input.
-Tested 16.11.2026: Svemir Vranko and Natasha drafts, readback MATCH.
-Chat choice (Marko, 16.11.2026: "You were replying to the wrong chat ... Don't make this mistake twice."): a person's name alone = the PRIVATE chat with that person; only "Santoshi chat", "the group" or a group name = the group (then the tool gets --group). The tool reads WhatsApp through Accessibility, opens only a result under "Chats", and aborts unless the header TITLE equals the name (the member list does not count). A group header without --group is refused.
-Duplicates: the tool reads the last 10 messages first and never writes the same message twice: if Marko already sent it (or >=90% of its words) it answers "already sent at HH:MM"; if the box already holds it, it says so and does nothing. Readback is the AX value of the box (exact), "MATCH" or "MISMATCH". Report ABORT lines as they are.
+When: Marko asks anything about WhatsApp (read, who wrote, unread, voice messages, draft, 'draft in WhatsApp to <chat>: <text>').
+
+**WhatsApp is used ONLY in Marko's Firefox (WhatsApp Web). The WhatsApp app (/Applications/WhatsApp.app) is never opened, read, searched, typed into or scripted, by anyone: session, worker, Queen or macro.** This covers reading chats, voice messages, transcription, media and drafts. If Firefox cannot do it, stop and tell him. Every worker brief that touches WhatsApp says "Firefox only, never the app". Never send.
+Marko, 30.11.2026: "WhatsApp. We are doing always inside the browser of Firefox. Why are you opening the app? Stop doing stupid things." ... "Use browser Firefox for WhatsApp. I'm saying that every day."
+Steps: use WhatsApp Web in Firefox (MACRO_SKILLS tools/wa_type.py "<chat>" "<text>", unsent; --find <name> for the exact name). Anything else about WhatsApp that Firefox tools cannot do: say so, never open the app.
