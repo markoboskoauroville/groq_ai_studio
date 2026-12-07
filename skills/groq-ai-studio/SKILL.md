@@ -3,6 +3,8 @@ name: groq-ai-studio
 description: Groq AI Studio, Marko's local browser chat for the Groq API (command `qwen` / "Queen", repo groq_ai_studio, installed in ~/.groq): key pool with failover, spend ledger, Code Box, GitHub reader, backdoor API, CI-gated self-update pipeline, server-side chat persistence, auto-update GitHub repo. Use for ANY qwen command / Queen / Groq chat app / Groq key pool / groq-cli / Groq AI Studio task.
 ---
 
+> **RETIRED 5.12.2026.** Marko: "Please don't use Queen for anything." Queen (`qwen`, 127.0.0.1:8765) is retired: no session starts, queries or teaches her; the rules below (teach Queen, tandem) are superseded on that point. Automatic callers that still exist are only REPORTED, not removed: launchd `community.auroville.twolocationssync` (every 5 min pulls groq_ai_studio); scripts hard-coding :8765: tools/wa_door.py, WHATSAPP_REMOTE_VIEWER/vm/wa_door.py, MACRO_SKILLS/macro_router.py, MANTRA_CHROME_EXTENSIONS/tools/queen_bench.py and queen_stress.py, MPA_LESSONS_ANALYZER/app/Shoot.swift, the tools/queen wrapper, wa_android.py, wa_remote.py. The global CLAUDE.md and the manifest modules teach-queen, queen-local-claude-first, claude-teaches-only still mention her: pending Marko's approval, CLAUDE.md files not edited.
+
 ## THE RULE: teach Queen (Marko, 12.11.2026, enforced)
 
 Every task Marko asks of or through Queen ends with Queen able to do it alone: a skill file in
