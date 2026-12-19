@@ -495,7 +495,25 @@ def _make_with(prompt, image_path, out_path, account, pdir, wait=180, aspect=Non
                 return {"out": str(out), "width": found["nw"], "height": found["nh"], "natural": [found["nw"], found["nh"]],
                         "account": account, "profile": pdir, "how": "resource", "setup": setup}
         except Exception as exc:
-            print(f"[gemini] resource copy failed, screenshot instead: {exc}", flush=True)
+            print(f"[gemini] resource copy failed, trying an in-page fetch: {exc}", flush=True)
+        # 4a'. the bytes fetched inside the page (blob: or googleusercontent URL, with the page's own cookies); a window
+        # in the background paints nothing, so the screenshot below came out black (19.12.2026, yoga Y4c)
+        try:
+            b64 = cdp.js(sess, "(async () => { const im=[...document.querySelectorAll('model-response img, generated-image img,"
+                               " single-image img')].filter(i=>i.naturalWidth>400); const i=im[im.length-1];"
+                               " let b; try { b = await (await fetch(i.currentSrc, {credentials:'include'})).blob(); }"
+                               " catch(e) { const c=document.createElement('canvas'); c.width=i.naturalWidth; c.height=i.naturalHeight;"
+                               " c.getContext('2d').drawImage(i,0,0); b = await new Promise(r=>c.toBlob(r,'image/png')); }"
+                               " const u=new Uint8Array(await b.arrayBuffer()); let s=''; for (let k=0;k<u.length;k+=32768)"
+                               " s+=String.fromCharCode.apply(null,u.subarray(k,k+32768)); return btoa(s); })()", timeout=90)
+            data = base64.b64decode(b64 or "")
+            if len(data) > 20000:
+                out.write_bytes(data)
+                _true_format(out, data)
+                return {"out": str(out), "width": found["nw"], "height": found["nh"], "natural": [found["nw"], found["nh"]],
+                        "account": account, "profile": pdir, "how": "fetch", "setup": setup}
+        except Exception as exc:
+            print(f"[gemini] in-page fetch failed, screenshot instead: {exc}", flush=True)
         # Gemini's buttons and its input bar lie over the picture: hidden for the screenshot
         cdp.js(sess, "(() => { const st=document.createElement('style'); st.textContent='input-container, .input-area-container,"
                      " fieldset, .bottom-container, .generated-image-controls, .image-actions, button{visibility:hidden !important}';"
