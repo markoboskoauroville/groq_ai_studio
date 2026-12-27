@@ -400,7 +400,7 @@ def discover_keys_from_downloads(
     candidate_files = [
         "gemini_key.txt",
         "VOICES_gemini-free-tier-api.txt",
-        "Claude.api.txt",
+        "Anthropic Claude keys.txt",
         "HAIKU-KEY.txt",
     ]
     combined_extracted: dict[str, list[str]] = {"anthropic": [], "google": []}

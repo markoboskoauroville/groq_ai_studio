@@ -73,7 +73,7 @@ Queen understands and separates **two distinct kinds of APIs** from any pasted t
      - **Curated Default Models:** `gemini-2.5-flash` (fast/cheap surgical default), `gemini-2.5-pro`, `gemini-2.5-flash-lite`, `gemini-2.0-flash`.
   2. **Anthropic (`anthropic` — Claude API)**
      - **Key Pattern:** `sk-ant-[A-Za-z0-9_-]{20,}`
-     - **Default Discovery Files in `~/Downloads/API/`:** `Claude.api.txt`, `HAIKU-KEY.txt`.
+     - **Default Discovery Files in `~/Downloads/API/`:** `Anthropic Claude keys.txt`, `HAIKU-KEY.txt`.
      - **Streaming Endpoint:** `POST https://api.anthropic.com/v1/messages` with headers `x-api-key`, `anthropic-version: 2023-06-01`, `content-type: application/json`, `"stream": true`.
      - **Live Model List Endpoint:** `GET https://api.anthropic.com/v1/models`
      - **Curated Default Models:** `claude-sonnet-4-5`, `claude-haiku-4-5`, `claude-opus-4-5`, `claude-3-7-sonnet-latest`, `claude-3-5-haiku-latest`.
@@ -186,7 +186,7 @@ Inside `#main`, below `#topbar` and `#status-bar`:
 | `POST` | `/api/auto_update/config` | Body `{"provider": "google"\|"anthropic", "model": "..."}` — switches active topbar auto-update provider and/or model immediately and broadcasts SSE `auto_update_config`. |
 | `GET` | `/api/auto_update/models?provider=google\|anthropic` | Fetches live models from Google Gemini or Anthropic API (if key configured) merged with curated surgical defaults + USD rates. |
 | `POST` | `/api/auto_update/keys/import` | Body `{"content": "...", "provider": "auto"}` — noise-tolerant extraction of `AIza...` (Google), `sk-ant-...` (Anthropic), and `gsk_...` (Groq, forwarded to `DynamicKeyPool`). |
-| `POST` | `/api/auto_update/keys/load-default` | Scans `~/Downloads/API/` (`Claude.api.txt`, `HAIKU-KEY.txt`, `gemini_key.txt`, `VOICES_gemini-free-tier-api.txt`, `groq-api.txt`) and loads masked keys into Kind 1 + Kind 2 pools without exposing raw secrets. |
+| `POST` | `/api/auto_update/keys/load-default` | Scans `~/Downloads/API/` (`Anthropic Claude keys.txt`, `HAIKU-KEY.txt`, `gemini_key.txt`, `VOICES_gemini-free-tier-api.txt`, `groq-api.txt`) and loads masked keys into Kind 1 + Kind 2 pools without exposing raw secrets. |
 | `POST` | `/api/auto_update/keys/delete` | Body `{"provider": "google"\|"anthropic", "id": "..."}` — deletes a specific key or clears a provider slot. |
 | `POST` | `/api/auto_update/run` | Body `{"instruction": "...", "provider": "...", "model": "...", "dry_run": false, "target_files": ["index.html"]}` — runs the full 6-stage surgical update pipeline, streaming `auto_update_event` SSE messages to the split-screen UI and returning the final JSON + USD cost receipt. |
 | `GET` | `/api/auto_update/status` | Returns current/last auto-update job state, recent events, Flask server health/uptime/PID, and repo git status. |
